@@ -2,6 +2,7 @@
 
 import { useCallback } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
+import { toast } from 'sonner';
 
 export function useGoogleToken() {
 	const { executeRecaptcha } = useGoogleReCaptcha();
@@ -9,19 +10,19 @@ export function useGoogleToken() {
 	// Função para gerar o token quando necessário
 	const getGoogleToken = useCallback(async (action = 'submit_form') => {
 		if (!executeRecaptcha) {
-			console.warn('reCAPTCHA ainda não carregou/está pronto.');
+			toast.error('Um recurso do Google Recaptcha V3 ainda não está pronto ou não carregou. Tente novamente, ou contacte o administrador do sistema.');
 			return null;
 		}
 
 		try {
 			const token = await executeRecaptcha(action);
 			if (!token) {
-				console.error('Falha ao gerar o token do reCAPTCHA');
+				toast.error('Falha ao gerar o token do reCAPTCHA. Tente novamente, ou contacte o administrador do sistema.');
 				return null;
 			}
 			return token;
 		} catch (error) {
-			console.error('Erro ao executar reCAPTCHA:', error);
+			toast.error('Erro ao executar o reCAPTCHA. Tente novamente, ou contacte o administrador do sistema.');		
 			return null;
 		}
 	}, [executeRecaptcha]);

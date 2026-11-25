@@ -74,8 +74,13 @@ export function ComponentContacts({ rowOrColumn = 'row' }) {
 }
 
 export function ComponentButtonFaleConosco() {
+	const router = useRouter();
 	return (
-		<button className="font-mono flex flex-row gap-2 items-center justify-center bg-gray-800 hover:bg-gray-700 active:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg cursor-pointer">
+		<button 
+		onClick={() => {
+			router.push('/contact')
+		}}
+		className="font-mono flex flex-row gap-2 items-center justify-center bg-gray-800 hover:bg-gray-700 active:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg cursor-pointer">
 			<VscCallOutgoing />
 			Fale Conosco
 		</button>
