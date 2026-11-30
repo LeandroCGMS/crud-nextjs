@@ -16,9 +16,9 @@ import { FaEyeSlash } from "react-icons/fa";
 export default function ContactComponent() {
   const router = useRouter()
   return (
-    <>
+    <div style={{ height: '80dvh', margin: '0.5em'}}>
       <HeaderComponent />
-      <div>
+      <div style={{ height: '100%', margin: '0.5em'}}>
         <div className="flex items-center gap-4">
           {/* Botão Enviar */}
           <button
@@ -66,6 +66,6 @@ export default function ContactComponent() {
         </div>
       </div>
       <FooterComponent />
-    </>
+    </div>
   )
 }
