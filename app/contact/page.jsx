@@ -12,14 +12,16 @@ import { useGoogleToken } from '@/app/components/utils/useGoogleToken';
 import { toast } from 'sonner';
 import { FaEye } from "react-icons/fa";
 import { FaEyeSlash } from "react-icons/fa";
+import EditorQuill from "../components/screens/EditorQuill";
 
 export default function ContactComponent() {
   const router = useRouter()
   return (
-    <div style={{ height: '80dvh', margin: '0.5em'}}>
+    <div style={{ height: 'auto', margin: '0.5em' }} className={`bg-white text-black`}>
       <HeaderComponent />
-      <div style={{ height: '100%', margin: '0.5em'}}>
-        <div className="flex items-center gap-4">
+      <div style={{ height: '100%', margin: '0.5em', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+        <EditorQuill />
+        <div className="flex items-center gap-4 bg-black p-2 rounded-lg">
           {/* Botão Enviar */}
           <button
             type="submit"
